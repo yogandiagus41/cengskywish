@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Resolusi 2027</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* utama: zamrud | sekunder: gading, arang | aksen: emas */
+:root{--main:#14453d;--ivory:#f6f5f1;--ink:#1f2926;--gold:#c8a45d}
+body{background:var(--ivory);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+h1,h2,h3,.disp{font-weight:700;letter-spacing:-.02em}
+.wrap{max-width:640px;margin:auto;padding:0 20px}
+.hero{background:var(--main);color:var(--ivory);padding:calc(32px + env(safe-area-inset-top)) 0 32px;border-radius:0 0 24px 24px}
+.hero h1{font-size:clamp(1.8rem,8vw,2.6rem);line-height:1.15}
+.dare{background:#fff;color:var(--ink);border-radius:14px;padding:16px;margin-top:12px}
+.dare.hot{box-shadow:inset 4px 0 var(--gold)}
+.dare b.days{display:block;font-size:1.6rem;color:var(--main)}
+.btn-go,.btn-go:hover,.btn-go:active{background:var(--gold)!important;color:var(--ink)!important;border:0;border-radius:12px;font-weight:600;min-height:50px}
+.btn-line{border:1px solid var(--main);color:var(--main);border-radius:12px;font-weight:600;min-height:50px}
+.form-control,.pick{border-radius:12px;border-color:#1f292630}
+.form-control:focus{border-color:var(--main);box-shadow:0 0 0 3px #14453d22}
+.progress{height:6px;background:#1f292618}.progress-bar{background:var(--main)}
+.seg{display:flex;border-bottom:1px solid #1f292620;margin:20px 0 16px}
+.seg button{flex:1;border:0;background:none;min-height:44px;font-weight:600;color:#1f292690}
+.seg button.on{color:var(--main);box-shadow:inset 0 -2px var(--main)}
+.card-t{background:#fff;border-radius:16px;padding:18px;margin-bottom:12px;border:1px solid #1f292612}
+.card-t h3{font-size:1.15rem;margin:0 0 4px}
+.badge-t{color:var(--main);font-weight:600;font-size:.9rem}
+.card-t.hot{border-color:var(--gold)}
+.card-t.done h3{text-decoration:line-through;opacity:.55}
+.row-a{display:flex;align-items:center;gap:8px;margin-top:14px}
+.row-a button{border:0;background:none;min-height:40px;color:#1f2926a0;font-weight:600}
+.row-a .win{margin-right:auto;border:1px solid var(--main);color:var(--main);border-radius:99px;padding:0 16px}
+.done .row-a .win{background:var(--main);color:var(--ivory)}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #1f292615;display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav.bottom button{flex:1;border:0;background:none;padding:14px 4px;font-weight:600;color:#1f292680}
+nav.bottom button.on{color:var(--main);box-shadow:inset 0 2px var(--gold)}
+.quote{background:var(--main);color:var(--ivory);border:0;border-radius:20px;text-align:center}
+.note{border-left:3px solid var(--gold);background:var(--ivory);padding:10px 12px;font-size:.85rem}
+.pick{width:100%;background:#fff;border:1px solid #1f292630;min-height:52px;text-align:left;padding:0 16px}
+.cal-h{display:flex;justify-content:space-between;align-items:center}
+.cal-h button,.days7 button{border:0;background:none;min-height:40px;border-radius:10px}
+.cal-h button{min-width:44px;font-size:1.4rem}
+.days7{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px}
+.days7 button.on{background:var(--main);color:#fff}
+#power{position:fixed;inset:0;z-index:2000;background:var(--ivory);display:grid;place-items:center;padding:32px;text-align:center}
+#power[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<section id="p-home">
+  <div class="hero"><div class="wrap">
+    <p class="mb-1" id="hi"></p>
+    <h1>2027 tidak akan menunggu kamu siap.</h1>
+    <p id="taunt" class="mb-0"></p>
+    <div id="near"></div>
+    <button class="btn btn-go w-100 mt-3" onclick="openForm()">Tambah target</button>
+  </div></div>
+  <div class="wrap mt-4">
+    <h2 class="h5">Progres kamu</h2>
+    <div class="progress"><div class="progress-bar" id="bar"></div></div>
+    <p class="mt-2" id="stat"></p>
+  </div>
+</section>
+
+<section id="p-list" class="wrap pt-4" hidden>
+  <h2>Daftar target</h2>
+  <p class="mb-3" id="ringsub"></p>
+  <button class="btn btn-go w-100" onclick="openForm()">+ Tambah target</button>
+  <div class="seg"><button id="tab0" onclick="setTab(false)"></button><button id="tab1" onclick="setTab(true)"></button></div>
+  <div id="items"></div>
+</section>
+
+<section id="p-profile" class="wrap pt-4" hidden>
+  <h2>Profil</h2>
+  <label class="form-label mt-2" for="name">Nama kamu</label>
+  <input class="form-control form-control-lg" id="name" maxlength="40" placeholder="Tulis namamu">
+  <button class="btn btn-dark w-100 mt-3 py-2" onclick="saveName()">Simpan nama</button>
+  <button class="btn btn-go w-100 mt-2" onclick="download()">Unduh laporan resolusi</button>
+  <p class="note mt-3">Data hanya tersimpan di browser ini. Data tetap ada saat di-refresh, tetapi hilang jika kamu menghapus data browser. Unduh laporan sebagai cadangan.</p>
+</section>
+</main>
+
+<div id="power" hidden role="status"><div style="width:100%;max-width:360px">
+  <h2 class="h5" id="phead"></h2>
+  <p id="ptitle"></p>
+  <div class="progress"><div class="progress-bar" id="ebar"></div></div>
+  <p class="small mt-2" id="pct"></p>
+  <p class="mt-4 mb-1" id="pq"></p><small class="text-secondary" id="pa"></small>
+</div></div>
+
+<nav class="bottom">
+  <button data-p="home" onclick="go('home')">Beranda</button>
+  <button data-p="list" onclick="go('list')">List kamu</button>
+  <button data-p="profile" onclick="go('profile')">Profil</button>
+</nav>
+
+<div class="modal fade" id="qm" tabindex="-1" aria-label="Kutipan hari ini"><div class="modal-dialog modal-dialog-centered"><div class="modal-content quote p-4">
+  <div style="font-size:4rem;line-height:.8;color:var(--gold)">“</div>
+  <p class="disp fs-3" id="qt"></p>
+  <p id="qa" class="fw-bold"></p>
+  <button class="btn btn-go" data-bs-dismiss="modal">Tutup</button>
+</div></div></div>
+
+<div class="modal fade" id="fm" tabindex="-1" aria-labelledby="ft"><div class="modal-dialog modal-dialog-centered"><form class="modal-content p-3" id="form" style="border-radius:20px">
+  <h2 class="h4" id="ft"></h2>
+  <p class="note">Tersimpan di local storage browser ini. Aman saat di-refresh, hilang jika data browser dihapus.</p>
+  <label class="form-label" for="title">Apa yang mau kamu capai?</label>
+  <input class="form-control form-control-lg mb-3" id="title" required maxlength="100" placeholder="Contoh: Nabung dana darurat">
+  <label class="form-label" for="pick">Target tanggal</label>
+  <input type="hidden" id="date">
+  <button type="button" class="pick mb-2" id="pick" onclick="$('cal').hidden=!$('cal').hidden" aria-controls="cal"></button>
+  <div id="cal" class="mb-3" hidden></div>
+  <p class="small fw-bold" id="err" role="alert"></p>
+  <button class="btn btn-go">Simpan target</button>
+  <button type="button" class="btn btn-link text-secondary" data-bs-dismiss="modal">Batal</button>
+</form></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const Q=[
+['Perjalanan seribu mil dimulai dengan satu langkah.','Lao Tzu'],
+['Bukan karena sulit kita tidak berani. Karena tidak berani, semuanya jadi sulit.','Seneca'],
+['Selagi kita menunda, hidup terus berlalu.','Seneca'],
+['Berhenti berdebat soal seperti apa orang baik itu. Jadilah orangnya.','Marcus Aurelius'],
+['Kita menjadi adil dengan melakukan perbuatan adil.','Aristoteles'],
+['Gantungkan cita-citamu setinggi langit.','Soekarno'],
+['Habis gelap terbitlah terang.','R.A. Kartini'],
+['Terbentur, terbentur, terbentuk.','Tan Malaka'],
+['Kalau hidup sekadar hidup, babi di hutan juga hidup.','Buya Hamka'],
+['Semuanya tampak mustahil sampai berhasil dilakukan.','Nelson Mandela'],
+['Batas pencapaian esok hanyalah keraguan kita hari ini.','Franklin D. Roosevelt'],
+['Jenius adalah 1% inspirasi dan 99% kerja keras.','Thomas Edison'],
+['Yang tersulit adalah memutuskan bertindak. Sisanya soal kegigihan.','Amelia Earhart'],
+['Hidup adalah petualangan yang berani, atau tidak sama sekali.','Helen Keller'],
+['Hal besar tercipta dari rangkaian hal kecil yang disatukan.','Vincent van Gogh'],
+['Tahu saja tidak cukup, kita harus menerapkannya.','Goethe'],
+['Dikerjakan dengan baik lebih berarti daripada diucapkan dengan baik.','Benjamin Franklin'],
+['Kamu harus melakukan hal yang kamu kira tidak bisa kamu lakukan.','Eleanor Roosevelt']];
+
+const $=id=>document.getElementById(id), KEY='resolusi2027';
+let data={name:'',items:[]}, tab=false, editId=null, armed=null;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.items))data=s}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Browser menolak menyimpan data. Cek mode privat atau ruang penyimpanan.')}render()}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=d=>new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+const left=d=>Math.round((new Date(d+'T00:00')-new Date().setHours(0,0,0,0))/864e5);
+const sorted=done=>data.items.filter(i=>i.done===done).sort((a,b)=>a.date.localeCompare(b.date));
+const label=n=>n<0?`Telat ${-n} hari`:n===0?'Hari ini':`${n} hari lagi`;
+
+function render(){
+  const open=sorted(false), done=sorted(true), total=data.items.length, pct=total?Math.round(done.length/total*100):0;
+  $('hi').textContent=data.name?`${data.name}, dengar baik-baik.`:'Hei kamu, dengar baik-baik.';
+  $('taunt').textContent=!total?'Belum ada target. Tahun depan mau jadi penonton lagi?':!open.length?'Semua target tercapai. Berani pasang yang lebih besar?':open.some(i=>left(i.date)<0)?'Ada janji yang sudah kamu lewatkan. Bereskan sekarang.':'Ini janjimu sendiri. Jam terus berjalan.';
+  $('near').innerHTML=(open.filter(i=>left(i.date)>=0).concat(open.filter(i=>left(i.date)<0).reverse())).slice(0,1).map(i=>{const n=left(i.date);return `<div class="dare ${n<=14?'hot':''}"><b class="days">${label(n)}</b><div class="fw-bold fs-5">${esc(i.title)}</div><small>${n<0?'Kamu bilang bisa. Buktikan.':n<=14?'Waktumu hampir habis. Mulai hari ini!':'Jangan tunggu mepet. Cicil sekarang.'} Target ${fmt(i.date)}.</small></div>`}).join('');
+  $('bar').style.width=pct+'%';
+  $('stat').textContent=`${done.length} dari ${total} target tercapai (${pct}%)`;
+  $('tab0').textContent=`Belum tercapai (${open.length})`;
+  $('tab1').textContent=`Sudah tercapai (${done.length})`;
+  $('tab0').classList.toggle('on',!tab);$('tab1').classList.toggle('on',tab);
+  $('ringsub').textContent=!total?'Pasang target pertamamu.':open.length?`${done.length} sudah ditaklukkan, ${open.length} masih menantangmu.`:'Semua target sudah kamu taklukkan!';
+  $('items').innerHTML=(tab?done:open).map(i=>{const n=left(i.date),d=new Date(i.date+'T00:00'),id=esc(i.id);
+  return `<article class="card-t ${i.done?'done':n<=14?'hot':''}">
+    <h3>${esc(i.title)}</h3><div class="badge-t">${i.done?'Tercapai':label(n)}</div><small class="text-secondary">${fmt(i.date)}</small>
+    <div class="row-a"><button class="win" onclick="toggle('${id}')">${i.done?'✓ Tercapai':'Tandai tercapai'}</button>
+    <button onclick="openForm('${id}')">Edit</button><button onclick="del('${id}')">${armed===i.id?'Yakin?':'Hapus'}</button></div>
+  </article>`}).join('')
+  ||`<p class="text-center text-secondary py-4">${tab?'Belum ada yang tercapai. Taklukkan satu target dulu.':'Tidak ada target tertunda. Tambahkan target baru.'}</p>`;
+}
+function go(p){['home','list','profile'].forEach(x=>$('p-'+x).hidden=x!==p);document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));scrollTo(0,0)}
+function setTab(t){tab=t;armed=null;render()}
+function toggle(id){const i=data.items.find(x=>x.id===id);i.done=!i.done;i.doneAt=i.done?new Date().toISOString():null;save()}
+function del(id){if(armed!==id){armed=id;return render()}const i=data.items.find(x=>x.id===id);data.items=data.items.filter(x=>x.id!==id);armed=null;save();charge(i.title,'Menghapus target',i.done)}
+function openForm(id){
+  editId=id||null;const i=data.items.find(x=>x.id===id);
+  $('ft').textContent=i?'Edit target':'Target baru';
+  $('title').value=i?i.title:'';$('date').value=i?i.date:'';calM=i?+i.date.slice(5,7)-1:0;$('cal').hidden=true;$('err').textContent='';drawCal();
+  bootstrap.Modal.getOrCreateInstance($('fm')).show();
+}
+$('form').onsubmit=e=>{
+  e.preventDefault();const title=$('title').value.trim(),date=$('date').value;if(!title)return;
+  if(!date){$('err').textContent='Pilih tanggal target dulu.';$('cal').hidden=false;return}
+  const i=data.items.find(x=>x.id===editId);
+  i?Object.assign(i,{title,date}):data.items.push({id:Date.now().toString(36),title,date,done:false});
+  save();bootstrap.Modal.getInstance($('fm')).hide();
+  charge(title,i?'Memperbarui target':'Menyimpan targetmu',i?i.done:false);
+  askNotif();
+};
+function charge(title,head,done){
+  $('phead').textContent=head;
+  const q=Q[Math.floor(Math.random()*Q.length)], start=Date.now(), dur=2800;
+  $('pq').textContent=`“${q[0]}”`;$('pa').textContent=q[1];$('ptitle').textContent=title;
+  $('power').hidden=false;
+  const t=setInterval(()=>{
+    const p=Math.min(100,Math.round((Date.now()-start)/dur*100));
+    $('pct').textContent=p+'%';$('ebar').style.width=p+'%';
+    if(p===100){clearInterval(t);setTimeout(()=>{$('power').hidden=true;tab=done;render();go('list')},300)}
+  },40);
+}
+let calM=0;
+function drawCal(){
+  const sel=$('date').value, first=new Date(2027,calM,1), pad=(first.getDay()+6)%7, len=new Date(2027,calM+1,0).getDate();
+  $('pick').textContent=sel?fmt(sel):'Pilih tanggal';
+  let h=`<div class="cal-h"><button type="button" onclick="move(-1)" aria-label="Bulan sebelumnya">‹</button><b>${first.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</b><button type="button" onclick="move(1)" aria-label="Bulan berikutnya">›</button></div><div class="days7">`;
+  h+=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d=>`<small>${d}</small>`).join('')+'<span></span>'.repeat(pad);
+  for(let d=1;d<=len;d++){const v=`2027-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;h+=`<button type="button" class="${v===sel?'on':''}" onclick="choose('${v}')">${d}</button>`}
+  $('cal').innerHTML=h+'</div>';
+}
+function move(x){calM=(calM+x+12)%12;drawCal()}
+function choose(v){$('date').value=v;$('cal').hidden=true;$('err').textContent='';drawCal()}
+function file(body,type,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+let reg=null;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{reg=r;notify()}).catch(()=>{});
+function askNotif(){if('Notification' in window&&Notification.permission==='default')Promise.resolve(Notification.requestPermission()).then(notify)}
+function show(title,body,tag){
+  if(reg)reg.showNotification(title,{body,tag});
+  else try{new Notification(title,{body,tag})}catch(e){return false}
+  return true;
+}
+function notify(){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const now=new Date(), today=now.toDateString();
+  if(now.getHours()<20)return;
+  try{if(localStorage.getItem(KEY+'n')===today)return}catch(e){return}
+  const q=Q[Math.floor(Math.random()*Q.length)];
+  if(!show('Semangat resolusimu',`“${q[0]}” (${q[1]})`,'quote'))return;
+  sorted(false).filter(i=>left(i.date)===1).forEach(i=>show('Besok batas targetmu',i.title,i.id));
+  try{localStorage.setItem(KEY+'n',today)}catch(e){}
+}
+setInterval(notify,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)notify()});
+function saveName(){data.name=$('name').value.trim();save();go('home')}
+function download(){
+  const done=sorted(true).length,total=data.items.length;
+  const rows=[...sorted(false),...sorted(true)].map((i,n)=>`<tr><td>${n+1}</td><td>${esc(i.title)}</td><td>${fmt(i.date)}</td><td>${i.done?'Tercapai':'Belum'}</td></tr>`).join('');
+  const html=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resolusi 2027</title><body style="font-family:sans-serif;padding:16px"><h1>Resolusi 2027</h1><p>Nama: ${esc(data.name||'-')}<br>Progres: ${done}/${total} (${total?Math.round(done/total*100):0}%)<br>Diunduh: ${new Date().toLocaleString('id-ID')}</p><table border="1" cellpadding="8" style="border-collapse:collapse;width:100%"><tr><th>No</th><th>Target</th><th>Tanggal</th><th>Status</th></tr>${rows}</table>`;
+  file(html,'text/html','resolusi-2027.html');
+}
+$('name').value=data.name;go('home');render();
+let last=-1;try{last=+(localStorage.getItem(KEY+'q')??-1)}catch(e){}
+let n;do n=Math.floor(Math.random()*Q.length);while(n===last);
+try{localStorage.setItem(KEY+'q',n)}catch(e){}
+$('qt').textContent=Q[n][0];$('qa').textContent=Q[n][1];
+new bootstrap.Modal($('qm')).show();
+</script>
+</body>
+</html>
